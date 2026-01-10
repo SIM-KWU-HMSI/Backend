@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Tambah Pengeluaran</title>
+</head>
+<body style="font-family:Arial; padding:20px;">
+    <h2>Tambah Pengeluaran</h2>
+
+    @if($errors->any())
+        <div style="background:#ffe8e8; padding:10px; border:1px solid #d67b7b; margin-bottom:10px;">
+            <ul>
+                @foreach($errors->all() as $e)
+                    <li>{{ $e }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('pengeluarans.store') }}" enctype="multipart/form-data">
+        @csrf
+
+        <p>
+            <label>Tanggal</label><br>
+            <input type="date" name="tanggal" value="{{ old('tanggal', date('Y-m-d')) }}" required>
+        </p>
+
+        <p>
+            <label>Jenis</label><br>
+            <select name="jenis" required>
+                <option value="operasional" {{ old('jenis')=='operasional'?'selected':'' }}>Operasional</option>
+                <option value="produksi" {{ old('jenis')=='produksi'?'selected':'' }}>Produksi</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Kategori</label><br>
+            <input type="text" name="kategori" value="{{ old('kategori') }}" required>
+        </p>
+
+        <p>
+            <label>Deskripsi</label><br>
+            <textarea name="deskripsi" rows="3">{{ old('deskripsi') }}</textarea>
+        </p>
+
+        <p>
+            <label>Jumlah (Rp)</label><br>
+            <input type="number" name="jumlah" value="{{ old('jumlah') }}" min="0" required>
+        </p>
+
+        <p>
+            <label>Metode Pembayaran</label><br>
+            <input type="text" name="metode_pembayaran" value="{{ old('metode_pembayaran') }}" placeholder="cash/transfer/e-wallet">
+        </p>
+
+        <p>
+            <label>Bukti (jpg/png/pdf, max 2MB)</label><br>
+            <input type="file" name="bukti">
+        </p>
+
+        <button type="submit">Simpan</button>
+        <a href="{{ route('pengeluarans.index') }}">Kembali</a>
+    </form>
+</body>
+</html>
